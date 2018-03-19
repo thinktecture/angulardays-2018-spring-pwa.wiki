@@ -6,7 +6,7 @@ The Chrome Developer Tools include _Lighthouse_, an Audit tool for examining Pro
 - [ ] Click the _Audits_ tab.
 - [ ] Click the _Perform an audit…_ button.
 - [ ] Make sure all checkboxes are ticked, then click the _Run audit_ button.
-- [ ] Which scores do you get? If there are any remarks, can you agree with them?
+- [ ] Which scores do you get? Can you easily improve them?
 
 # 2. Service Worker Internals
 
