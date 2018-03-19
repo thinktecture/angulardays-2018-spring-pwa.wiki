@@ -7,12 +7,80 @@ $ git reset --hard
 $ git pull
 ```
 
-# 2. Lab
+# 2. Regular Build Output
 
-Next, we want to enable service worker generation and have a look at the differences before and after. Hence, run `ng build --prod` on your command line and check the build outputs in the dist folder relative to your project’s directory. The contents of the dist folder will be replaced on every new build, so make sure to either copy the directory listing or make a screenshot of the folder contents.
+Progressive Web Apps build on a concept called Service Worker. It’s important to note that Service Worker generation via the Angular CLI will only take place during production builds of your project. Before we’ll introduce Service Workers, let’s have a look at the regular build output of an Angular CLI project and run:
 
-Now enable service worker generation by running this command: `ng set apps.0.serviceWorker true`
+```
+$ ng build --prod
+```
 
-As a result, the `serviceWorker` property of the first entry in your `.angular-cli.json` will be set to `true`. Now run `ng build --prod` again and compare the results.
+Which files are created in the `dist` folder? Remember what you see :wink:
 
-Note: You would usually start a new service worker-enabled project by running `ng new <project> --service-worker` on your command line. This automatically sets up the service worker for you.
+# 3. Configure Angular Service Worker
+
+Now, we want to configure our project to use the Angular Service Worker. In order to do so, you’ll first have to install the `@angular/service-worker` package. This is _not_ a part of a standard Angular CLI installation.
+
+**Note:** You can leave this step out, as we’ve included the package in the master branch’s `package.json` already.
+
+```
+$ npm i --save-dev @angular/service-worker
+```
+
+Next, enable Service Worker generation by running the following command:
+
+```
+$ ng set apps.0.serviceWorker=true
+```
+
+This command sets the `serviceWorker` property of the first (= default) app configured in `.angular-cli.json` to `true`. This enables the Service Worker generation buried in Angular CLI’s build scripts. Please note that the Service Worker generation will only take place in production builds.
+
+BTW: did you know… that Angular CLI supports [multiple apps](https://github.com/angular/angular-cli/wiki/stories-multiple-apps) per project?
+
+# 4. Introduce ngsw-config.json
+
+If you try to run `ng build --prod` now, this will fail. Service Worker generation is controlled by a configuration file called `ngsw-config.json` which is currently missing.
+
+Press `Ctrl`/`⌘` and click [here](https://github.com/angular/devkit/blob/23bcc9886b6b443e5c7f450cb08cda25579b316c/packages/schematics/angular/application/files/__sourcedir__/ngsw-config.json) to open a standard `ngsw-config.json`.
+
+- [ ] Copy the contents of this file
+- [ ] Create a new file called `ngsw-config.json` inside the `client/src` subdirectory of the repository
+- [ ] Paste the JSON to the freshly created file
+
+# 5. Compare Build Outputs
+
+On your terminal/command line, please execute:
+
+```
+ng build --prod --output-path dist-sw
+```
+
+Next, compare the build outputs found in the folders `dist-sw` and `dist` from the previous run. Can you spot any new files in `dist-sw`?
+
+# 6. Configure
+One of the new files found in the build output is `ngsw-worker.js`. This script contains the Service Worker implementation. It has to be registered by the application. In order to register this Service Worker during runtime, you have to add the following line to the `imports` section of your `app.module.ts` (from `environment.ts`):
+
+```ts
+imports: [
+  // …
+  ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production })
+]
+```
+Import `ServiceWorkerModule` from `@angular/service-worker`.
+
+# 7. Verify
+You can now start the sample application by running `npm run start-prod`.
+After successfully compiling and running on a local web server, please open your browser and navigate to `http://localhost:4200`.
+
+Reload the page and you should see standard 'Welcome to app!' Angular CLI starter app now.
+
+To verify that the Angular Service Worker is working, please open Dev Tools, navigate to the _Application_ tab and have a look at the _Application - Service Workers_ entry.
+
+# 8. The Easy Way
+Note: You would usually start a new service worker-enabled project by running:
+
+```
+ng new NAME --service-worker
+```
+
+This automatically sets up the service worker for you.
