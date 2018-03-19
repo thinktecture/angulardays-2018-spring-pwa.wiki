@@ -17,8 +17,9 @@ For sending push notifications, you need a valid pair of keys for the [_Voluntar
 Now let’s prepare our Progressive Web App for push notifications. Luckily, the Angular Service Worker already supports this. The `@angular/service-worker` package provides a `SwPush` service which can be used for managing push notification subscriptions. In the constructor of `app.module.ts`, implement the following:
 
 - [ ] Inject an instance of the `SwPush` service
-- [ ] Request a subscription from the `SwPush` instance
-- [ ] Paste the generated VAPID key
-- [ ] Subscribe and log the registration to the console
+- [ ] Request a subscription from the `SwPush` instance (`requestSubscription({ serverPublicKey: '' })`)
+- [ ] Paste the generated VAPID key for `serverPublicKey`
+- [ ] Subscribe (either use the `then` method or upgrade the promise to an observable via `fromPromise` and then `subscribe` it) and log the registration to the console (`reg => console.log(reg)`)
+- [ ] Re-run `npm run start-prod`
 
-In this scenario, we’ll just log the registration to the console. In production scenarios, you would send the information to your backend or a third-party service. Using the information from the console, you can now send push notifications to your application or device.
+In this scenario, we’ll just log the registration to the DevTools console. In production scenarios, you would send the information to your backend or a third-party service. Using the information from the console, you can now send push notifications to your application or device.
