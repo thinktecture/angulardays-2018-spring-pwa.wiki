@@ -1,1 +1,3 @@
-Welcome to the angulardays-2018-spring-pwa wiki!
+# Welcome
+
+In this wiki, you can find our labs. Pick a lab from the sidebar.
