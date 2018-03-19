@@ -11,7 +11,12 @@ $ git pull
 
 In order to be detected by search engines, your app needs a `manifest.json`. If you want to qualify for an app banner, you have to [meet some requirements](https://developers.google.com/web/fundamentals/engage-and-retain/app-install-banners/).
 
-Create a new `manifest.json` and assign the required properties for an app install banner to be shown. You may also refer to the [documentation found in Mozilla’s Development Network](https://developer.mozilla.org/en-US/docs/Web/Manifest). Add an image of your choice (192×192 pixels in size) to the project (you can find a suitable image in the assets folder). Don’t forget to reference the manifest in your `index.html`.
+- [ ] Create a new `manifest.json` file in the `src` directory and assign the required properties for an app install banner to be shown (see hint below).
+- [ ] Extend `.angular-cli.json` to include this file (add a new entry to the `assets` array below `favicon.ico`).
+- [ ] Add an image of your choice (192×192 pixels in size) to the project (you can find a suitable image in the assets folder).
+- [ ] Reference the manifest in your `index.html` (refer to the [documentation found in Mozilla’s Development Network](https://developer.mozilla.org/en-US/docs/Web/Manifest)).
+- [ ] Cancel and re-run `npm run start-prod`.
+- [ ] Open DevTools and navigate to _Application > Manifest_. Check if all properties are set properly.
 
 ```json
 {
@@ -30,11 +35,24 @@ Create a new `manifest.json` and assign the required properties for an app insta
 }
 ```
 
-**Note:** Files found in the `src/assets` folder will be copied automatically to the destination folder. For the `manifest.json`, you have to extend `.angular-cli.json` to include this file (add a new entry to the `assets` array below `favicon.ico`).
+# 3. Run on Your Device
+To access your application on your Android or iOS 11.3+ device, you can use [ngrok](https://ngrok.com/download), an easy-to-use tunneling tool for exposing localhost ports via public URLs. ngrok is available for free - however, when using the free version we have to deal with some limitations, e.g.:
 
-<details>
-<summary><strong>Optional</strong></summary>
+* Each and every time you start ngrok for a tunnel it will generate new public URLs for you
 
-Run `ng serve --prod` and test your app using the Lighthouse Chrome extension. Access your app on your Android tablet or phone and try to add it to the home screen.
+OK - so now, open one more terminal, navigate to the folder where you downloaded the ngrok executable (or put it into your `PATH`) and run:
 
-</details>
+**macOS/Linux**
+
+```
+$ ./ngrok http 4200 --host-header=localhost --region=eu #for the API
+```
+
+**Windows**
+
+```
+ngrok http 4200 --host-header=localhost --region=eu
+```
+
+The tool will establish a tunnel to your local servers and makes them available using a public hostname, via HTTP and HTTPS.
+Note: always use the **HTTPS URLs**!
