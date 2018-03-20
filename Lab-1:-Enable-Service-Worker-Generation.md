@@ -44,7 +44,7 @@ If you try to run `ng build --prod` now, this will fail. Service Worker generati
 Press `Ctrl`/`⌘` and click [here](https://github.com/angular/devkit/blob/23bcc9886b6b443e5c7f450cb08cda25579b316c/packages/schematics/angular/application/files/__sourcedir__/ngsw-config.json) to open a standard `ngsw-config.json`.
 
 - [ ] Copy the contents of this file
-- [ ] Create a new file called `ngsw-config.json` inside the `client/src` subdirectory of the repository
+- [ ] Create a new file called `ngsw-config.json` inside the `src` subdirectory of the repository
 - [ ] Paste the JSON to the freshly created file
 
 # 5. Compare Build Outputs
